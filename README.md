@@ -9,6 +9,7 @@ The instructor manual and the three-step assessment documents. Client-facing; sh
 - **[Step 2 · Collect evidence, break nothing](step-2-test.html)** — test
 - **[Step 3 · Make it sell without you](step-3-prove.html)** — prove
 - **[Instructor manual](instructor-manual.html)** — how to teach the three abilities and the eight modules
+- **[Training framework](training-framework.html)** — the 11-day structure behind the three steps
 
 ## PDFs
 
@@ -21,6 +22,8 @@ Print-ready versions in [`pdf/`](pdf/):
 | Step 2 · Test | — | [step-2-test.pdf](pdf/step-2-test.pdf) |
 | Step 3 · Prove | — | [step-3-prove.pdf](pdf/step-3-prove.pdf) |
 | Instructor manual | 29 | [instructor-manual.pdf](pdf/instructor-manual.pdf) |
+| Training framework | — | [training-framework.pdf](pdf/training-framework.pdf) |
+| Engagement workflow | — | [docs/09_Engagement-Workflow_v1.0.pdf](docs/09_Engagement-Workflow_v1.0.pdf) |
 
 ## Markdown source
 
