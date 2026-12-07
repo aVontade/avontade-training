@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Step 2 · Collect evidence, break nothing</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="2">
+<div class="wrap">
+<header class="masthead">
+  <span class="mark">Evidence-first</span>
+  <nav class="nav">
+    <a href="index.html">Overview</a>
+    <a href="step-1-scope.html">1 · Scope</a>
+    <a href="step-2-test.html" aria-current="page">2 · Test</a>
+    <a href="step-3-prove.html">3 · Prove</a>
+    <a href="training-framework.html">Academy</a>
+  </nav>
+</header>
+
+<p class="eyebrow">Step two of three · Test</p>
+<h1>Collect evidence, break nothing.</h1>
+<p class="lede">Three passes, in this order. The first is free and finds most of the damage. The last one requires people to talk to you honestly, so it comes after you have already proved you are not there to blame anyone.</p>
+
+<div class="progress-card">
+  <svg class="ring" viewBox="0 0 48 48" aria-hidden="true">
+  <circle class="track" cx="24" cy="24" r="20"></circle>
+  <circle class="bar" cx="24" cy="24" r="20" transform="rotate(-90 24 24)"></circle>
+  <text x="24" y="28" text-anchor="middle">0%</text>
+</svg>
+  <p class="progress-copy" data-progress-copy>Nothing marked yet.</p>
+</div>
+
+<div class="step">
+  <div class="step-head">
+    <span class="num">2</span>
+    <div>
+      <h3>Authorise, then collect</h3>
+      <p class="why">Nothing here is optional and none of it can be done verbally.</p>
+    </div>
+  </div>
+    <label class="task"><input type="checkbox" data-id="s2-1">
+      <span class="task-body">
+        <span class="t">Get the signature</span>
+        <span class="d"><span class="eff">a sitting with the client</span>Named systems, named people, out-of-scope items, stop conditions, testing window. Signed before any tool is pointed anywhere.</span>
+        <span class="done-by">the signed scope letter is in the evidence store, not in an email thread.</span>
+      </span>
+    </label>
+    <label class="task"><input type="checkbox" data-id="s2-2">
+      <span class="task-body">
+        <span class="t">Pass one — email, identity, access</span>
+        <span class="d"><span class="eff">half a day</span>SPF, DKIM and DMARC enforcement; look-alike domains registered against their name; MFA coverage and bypass paths; standing admin accounts.</span>
+        <span class="done-by">each of the three areas has a dated capture and a stated finding.</span>
+      </span>
+    </label>
+    <label class="task"><input type="checkbox" data-id="s2-3">
+      <span class="task-body">
+        <span class="t">Pass two — payments, patch, backup</span>
+        <span class="d"><span class="eff">a day</span>Walk one real past transaction end to end. Find the oldest externally reachable version and its age. Perform one restore and time it.</span>
+        <span class="done-by">one transaction traced, one version dated, one restore timed in minutes.</span>
+      </span>
+    </label>
+    <label class="task"><input type="checkbox" data-id="s2-4">
+      <span class="task-body">
+        <span class="t">Pass three — suppliers, incident, physical</span>
+        <span class="d"><span class="eff">a day, on site</span>Every live remote connection and whether it is still needed. The call list that would actually be used at 2am. Fob type and comms-cabinet state.</span>
+        <span class="done-by">the supplier list is shorter than when you arrived, and the call list has been tested.</span>
+      </span>
+    </label>
+    <label class="task"><input type="checkbox" data-id="s2-5">
+      <span class="task-body">
+        <span class="t">Open the evidence store on day one</span>
+        <span class="d"><span class="eff">an hour to set up</span>Every artefact hashed, timestamped, and attributed to the person who captured it. It runs for the whole engagement, not at the end.</span>
+        <span class="done-by">a second person can verify any file without asking you a question.</span>
+      </span>
+    </label>
+    <label class="task"><input type="checkbox" data-id="s2-6">
+      <span class="task-body">
+        <span class="t">Run only the three authorised tests</span>
+        <span class="d"><span class="eff">two days</span>A consenting-sample spoof. A token examined in the lab — never cloned on site. A restore on a non-production copy. A refused test is recorded as a finding about assurance.</span>
+        <span class="done-by">every test has a result or a documented refusal, and nothing ran outside scope.</span>
+      </span>
+    </label>
+    <label class="task"><input type="checkbox" data-id="s2-7">
+      <span class="task-body">
+        <span class="t">Try to break your own findings</span>
+        <span class="d"><span class="eff">half a day</span>A second analyst re-runs three findings from the library without being told the answer. Three of three, or the finding is dropped.</span>
+        <span class="done-by">3/3 reproduce from the written method alone.</span>
+      </span>
+    </label>
+    <label class="task"><input type="checkbox" data-id="s2-8">
+      <span class="task-body">
+        <span class="t">Draft the pack at v0.9</span>
+        <span class="d"><span class="eff">two days</span>Findings register, control matrix, loss-chain map, sequenced roadmap, board one-pager, attestation draft. Every line carries a reference and a date.</span>
+        <span class="done-by">zero claims without an evidence reference — count them.</span>
+      </span>
+    </label>
+</div>
+
+<div class="gate" data-gate>
+  <h3>Gate closed</h3>
+  <p>Every finding carries an evidence reference and an observation date, three findings reproduce blind, and no unsupported claim survives into the draft. A pack that fails this is not a draft — it is a sales document wearing a lab coat.</p>
+  <p class="state">0 still open.</p>
+</div>
+
+<h2>If it stalls here</h2>
+<p><strong>If the client will not name systems in writing</strong>, you are being asked to test blind. Stop. That is the point at which a favour becomes an offence under the Cybercrimes Act.</p>
+<p><strong>If nobody will re-run a finding</strong>, you have no second analyst yet. Use the trainee — a blind reproduction is the single best training exercise in this whole method, and it costs one morning.</p>
+<p><strong>If a restore cannot be performed</strong>, that is the finding. Do not soften it into "backup maturity is low". Write down that the restore failed, when, and who watched.</p>
+
+<footer class="foot">
+  <button data-reset>Clear this page</button>
+  <button data-print>Print</button>
+  <span class="spacer"></span>
+  <a href="step-1-scope.html">← Step one</a>
+  <a href="step-3-prove.html">Step three →</a>
+</footer>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>
