@@ -644,7 +644,15 @@
 
   // back-to-start pill
   const backTop = document.getElementById("backTop");
-  const onScroll = () => backTop.classList.toggle("on", window.scrollY > 640);
+  const finalSec = document.querySelector(".final");
+  let finalSeen = false;
+  const onScroll = () => backTop.classList.toggle("on", !finalSeen && window.scrollY > 640);
+  if (finalSec && "IntersectionObserver" in window) {
+    new IntersectionObserver((entries) => {
+      finalSeen = entries[0].isIntersecting;
+      onScroll();
+    }, { rootMargin: "0px 0px -60px 0px" }).observe(finalSec);
+  }
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
   onScroll();
