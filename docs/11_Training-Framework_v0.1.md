@@ -1,7 +1,7 @@
 # Training framework — qualifying a cohort to run the method
 ### Turning IT students into analysts who can defend a finding, with agentic tools doing the typing
 
-Version 0.1 · 7 Dec 2026 · companion to `09_Engagement-Workflow` and `11_…` step pages (`site/index.html`)
+Version 0.1 · rev. B, 8 Dec 2026 · companion to `09_Engagement-Workflow` and `11_…` step pages (`site/index.html`)
 
 ---
 
@@ -60,6 +60,59 @@ permission to act without a signature.
 **The hard rule:** rung 2 is the ceiling for anyone who has not performed a blind reproduction. It is the only
 exercise that reliably exposes whether understanding is real, and it costs one morning.
 
+### Earning each rung — the steps, in order
+
+The ladder is climbed by producing evidence, not by sitting through teaching. Each rung below lists what a
+trainee actually does, in sequence, and the test that closes it.
+
+**Rung 0 to rung 1 — Technician.** Six to eight weeks alongside a lead, part-time.
+
+- Sit in on two full engagements as an observer — intake, scoping call, capture, review — and write the log as
+  it happens, not from memory afterwards.
+- Shadow the check library. For every check watched, record the action, the expected output and the way it fails.
+- On the test range, run twenty checks from the written procedure alone. No instructor in the room, no
+  improvisation, no "I know a quicker way".
+- Before every range session, read that range's scope letter aloud and state what is out of bounds. This is
+  drilled, not discussed.
+- **Closes when:** the observation log (five engagements) and twenty reproduced checks are handed over, and the
+  lead re-runs three at random. A single miss resets the count to twenty.
+
+**Rung 1 to rung 2 — Analyst.** Three supervised engagements, plus the blind reproduction.
+
+- Run the checks on a live engagement, but never interpret a finding in the pack — interpretation is the lead's
+  until rung 2 is earned.
+- Write the evidence notes for at least one control area per engagement, in full, for the lead to tear apart.
+- Learn to stop: on each engagement, identify one thing that looked in scope and was not, and record why.
+- Sit the blind reproduction — a scenario the trainee has never seen, evidence only, no agent, no notes, one
+  morning. State the finding, the proof, and the limit of what it proves.
+- **Closes when:** three engagements are signed off by the lead, and the blind reproduction passes. Nothing else
+  substitutes. Coursework, enthusiasm and length of service are all irrelevant to this gate.
+
+**Rung 2 to rung 3 — Lead.** Three packs delivered end to end.
+
+- Own the scope letter, the capture plan and the pack. Answer the client's questions in the room, not by email
+  afterwards.
+- Take one engagement that goes wrong — refused test, missing evidence, uncooperative supplier — and write the
+  case study of how it was handled, including what was done badly.
+- Deliver at margin inside the band set by the Principal. An engagement that only works because it was
+  underquoted does not count.
+- Present one pack to a board and record the questions asked, verbatim.
+- **Closes when:** three packs are delivered, one case study is written, and margin is inside the band.
+
+**Rung 3 to rung 4 — Principal.** Portfolio review, by the owner, no exceptions.
+
+- Assemble every pack, case study, refusal and correction from rungs 2 and 3 into a single portfolio.
+- Defend it line by line: for each claim, name the artefact, the capturer and the date.
+- Demonstrate one deliberate refusal to price or attest, with the reason written down.
+- Show one trainee taken from rung 0 to at least rung 2, and say what the trainee still cannot do.
+- **Closes when:** the owner signs the portfolio. Attestation authority is never delegated, so this is the only
+  rung that cannot be earned by supervision alone.
+
+**What speeds a rung up:** repetition on the range, a lead who reviews harshly, and writing.
+
+**What does not:** time served, a good attitude, completing modules out of order, or a portfolio of documents the
+trainee did not capture.
+
 ---
 
 ## 4 · Eight modules
@@ -71,39 +124,147 @@ Teaches the economics: why a vendor-created threat cannot be diagnosed honestly,
 to sell and impossible to fake. **Artefact:** a one-page written answer to "why would a client pay for a
 finding they could have found themselves?"
 
+**Steps**
+
+- **Hour 1 — the two ways this sells badly.** Fear-selling (a threat the client cannot verify) and
+  report-selling (a document nobody reads). Work through why both are cheaper to produce and worth less.
+- **Hour 2 — one finding, end to end.** Take an anonymised real finding and show the loss chain, what was
+  observed, what was inferred, and where the pack stops short.
+- **Hour 3 — write the answer.** Each trainee writes the one-pager alone. No agent, no notes, no discussion.
+- **Teardown.** The instructor reads each answer aloud and asks "why would they pay for this?" until the answer
+  rests on something the client cannot see themselves.
+- **Closes when:** the one-pager names a specific loss, states what evidence would prove it, and contains no
+  threat the trainee cannot source.
+
 ### M1 · Scope, law and the boundary *(rungs 0–2, 6 hours)*
 The Cybercrimes Act 19 of 2020, POPIA, what "authorised" means in practice, and the four ways an engagement
 becomes unlawful: unnamed system, unnamed person, expired window, verbal permission. **Artefact:** a scope
 letter drafted from a real client brief, with three deliberate traps inserted by the instructor, all three caught.
+
+**Steps**
+
+- **90 min — the law as it applies on a Tuesday.** The offences covering unlawful access, interception and
+  interference, plus the POPIA obligations that attach the moment personal information enters an evidence set.
+  Taught as consequences, not as citations.
+- **90 min — four ways an engagement becomes unlawful.** Unnamed system, unnamed person, expired window,
+  verbal permission. Each is shown as a real clause that reads fine and is not.
+- **90 min — draft one.** Each trainee drafts a scope letter from a real (anonymised) client brief, from scratch.
+- **90 min — trap review.** The instructor plants three traps in each draft. Trainees must find all three in
+  someone else's letter before anyone looks for their own.
+- **The refusal drill.** A request arrives that is ninety percent in scope. The correct response is to stop and
+  ask, not to note it and proceed. Run until it is reflex.
+- **Closes when:** a lead countersigns the drafted scope letter. An unsigned letter means the module did not
+  happen, regardless of attendance.
 
 ### M2 · The check library *(rungs 1–2, 2 weeks part-time)*
 Forty checks across eight control areas. Each trainee owns five and must make them reproducible by someone
 else. **Artefact:** five checks with capture method, time estimate, expected output and failure mode — handed to
 a peer who has never seen them, who must reproduce all five blind.
 
+**Steps**
+
+- **Day 1 — the map.** Forty checks across eight control areas. Each trainee claims five, spread across at
+  least three areas, chosen for coverage rather than preference.
+- **Days 2–4 — write for a stranger.** For each check: the action, the capture method, the expected output, a
+  time estimate, the failure mode, what it proves and — explicitly — what it does not prove.
+- **Days 5–7 — first blind run.** A peer reproduces all five from the written text alone. Every question asked
+  out loud is logged as a defect in the document.
+- **Days 8–10 — fix and re-run.** Corrections go into the text, not into the peer's memory. A check that fails
+  twice is rewritten, not patched.
+- **Close of ownership.** The trainee answers for their five in front of the cohort: why this check, what it
+  catches, and when it lies.
+- **Closes when:** twenty checks have been reproduced across the cohort and a lead has sampled three at random.
+
 ### M3 · Evidence custody *(rungs 1–2, 4 hours)*
 Hashing, timestamping, naming, attribution, and the discipline of capturing before interpreting.
 **Artefact:** an evidence store for a simulated engagement, in which any file can be verified by a stranger in
 under two minutes.
+
+**Steps**
+
+- **Hour 1 — capture before interpretation.** The rule is stated once and enforced for the rest of the course:
+  nothing is analysed until the artefact is hashed, timestamped, named and stored.
+- **Hour 2 — naming and attribution.** A file name carries who captured it, when, on what system, and under
+  which scope. Practise until the convention survives a trainee who is tired.
+- **Hour 3 — the stranger test.** A volunteer who did not capture the evidence must verify any file in under two
+  minutes, using only what is written down.
+- **Hour 4 — the chain.** Handle a case where two artefacts disagree. The record must show which was trusted and
+  why, not just which was chosen.
+- **Closes when:** the simulated store passes the stranger test on three files the volunteer picks at random.
 
 ### M4 · Passive collection in three passes *(rungs 1–2, 3 days on a range)*
 Email and identity; payments, patch and backup; suppliers, incident and physical. The rule that holds it
 together: **nothing is exploited, nothing goes offline**. **Artefact:** a complete evidence set for the range,
 with a dated observation for every control area.
 
+**Steps**
+
+- **Day 1, morning — plan before touching.** Walk the three passes and write, for each area, what will be
+  observed, from where, and what would count as evidence. Get it reviewed before collection starts.
+- **Day 1, afternoon — pass one: email and identity.** Authentication posture, administrative accounts,
+  recovery paths, and what the mail flow reveals without a single message being sent.
+- **Day 2, morning — pass two: payments, patch and backup.** Including the question that separates a dashboard
+  claim from a tested restore.
+- **Day 2, afternoon — pass three: suppliers, incident and physical.** Who else is inside the perimeter, what the
+  incident record actually shows, and what can be observed from the car park.
+- **Standing rule, enforced throughout:** nothing is exploited, nothing goes offline. A test that could take a
+  service down is a refusal, and refusals are taught in M5.
+- **Closes when:** every control area carries a dated observation, and a separate list records what could not be
+  observed and why.
+
 ### M5 · Controlled tests and refusals *(rungs 2–3, 2 days)*
 The three authorised tests, run to the letter, plus the harder skill: recording a refusal as a finding about
 assurance rather than a gap in the report. **Artefact:** a test log where at least one test was refused and
 correctly documented.
+
+**Steps**
+
+- **Day 1 — the three authorised tests, dry.** Rehearse each on a range until the sequence, the abort condition
+  and the log entries are automatic before anything live is touched.
+- **Day 1 — run them for real, to the letter.** The log is opened and timestamped *before* the test starts. A
+  test whose log was written afterwards did not happen.
+- **Day 2 — refusals.** A request arrives that is out of scope, or would interrupt production. The trainee
+  refuses, and writes it as a finding about the client's assurance posture — not as an apology and not as a gap.
+- **Day 2 — the wrong answer.** Review a test log where a refusal was recorded as "no gap found", and state what
+  that log actually proves about the person who wrote it.
+- **Closes when:** the test log contains at least one correctly documented refusal, and no test ran without a
+  prior log entry.
 
 ### M6 · Writing for a board *(rungs 2–3, 1 week)*
 Loss-chain mapping, sequencing by loss prevented per rand spent, and the one-page version that a director
 actually reads. **Artefact:** a board one-pager for a real (anonymised) finding, presented to the cohort for
 tearing apart.
 
+**Steps**
+
+- **Day 1 — the loss chain.** For one real finding, write the chain from observation to business consequence
+  without a single adjective.
+- **Days 2–3 — sequence by loss prevented per rand spent.** Not by severity label, not by ease of fix. If two
+  items prevent the same loss, the cheaper one goes first.
+- **Days 4–5 — the one-pager.** One page, written for a director who will read it once, in a lift.
+- **The teardown.** Present to the cohort. Every line is challenged: what artefact proves it, what does the fix
+  cost, what happens if we do nothing. The presenter defends or deletes — there is no third option.
+- **Closes when:** the one-pager survives the teardown, and every claim on it traces to an artefact a trainee
+  has personally opened.
+
 ### M7 · Working with an agent, without outsourcing judgement *(all rungs, ongoing)*
 See §5. **Artefact:** a pack section drafted with an agent, plus the review log showing every claim the agent
 made that the trainee checked, corrected or deleted.
+
+**Steps**
+
+- **Brief with scope and evidence, never with the conclusion.** The agent receives the scope letter and the
+  evidence set. It is never told what the finding is.
+- **Log every claim while drafting.** Each assertion the agent makes is marked keep, correct or delete, with a
+  reason. The log is the artefact — the draft is just output.
+- **Re-verify a random sample against source.** Any wrong claim in the sample invalidates the whole section, and
+  the section is re-read line by line.
+- **Treat an invented fact as a finding.** If the agent states something not present in the evidence set, that
+  goes in the review log and is discussed in supervision. It is a signal about the brief, not about the tool.
+- **Never let the agent state a conclusion.** Conclusions, attestations and refusals belong to the analyst who
+  signs, and to nobody else.
+- **Closes when:** the pack section is delivered with its review log, and every surviving claim is traceable to
+  an artefact.
 
 ---
 
