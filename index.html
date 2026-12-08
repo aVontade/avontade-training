@@ -1,79 +1,658 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Evidence-first assessment — the doable version</title>
-<link rel="stylesheet" href="assets/app.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avontade Academy — RSA Risk Radar</title>
+<meta name="description" content="Avontade Academy: RSA is not broken, your blind spots are. Walk the three-step evidence pipeline we teach: scope, test, prove.">
+<style>
+  :root{
+    --bg:#080b11;
+    --bg-soft:#0d121b;
+    --panel:#101724;
+    --panel-2:#141c2b;
+    --line:#223044;
+    --line-soft:#1a2434;
+    --text:#e8eef6;
+    --muted:#9aadc2;
+    --dim:#6d8199;
+    --accent:#5b93ff;
+    --accent-strong:#3f7bf0;
+    --ok:#4fce9a;
+    --warn:#e6b45a;
+    --bad:#ec6b66;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --r:16px;
+    --shadow:0 18px 40px -24px rgba(0,0,0,.9);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+  body{
+    background:
+      radial-gradient(1200px 600px at 15% -10%, rgba(91,147,255,.10), transparent 60%),
+      radial-gradient(900px 500px at 95% 0%, rgba(79,206,154,.05), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  section{scroll-margin-top:84px}
+
+  /* top bar */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    backdrop-filter:blur(14px);
+    background:rgba(8,11,17,.82);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .topbar-in{display:flex;align-items:center;gap:20px;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:-.01em;font-size:.98rem;color:var(--text)}
+  .brand:hover{text-decoration:none}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--warn);box-shadow:0 0 0 4px rgba(230,180,90,.14)}
+  .nav{margin-left:auto;display:flex;gap:6px;align-items:center}
+  .nav a{color:var(--muted);font-size:.86rem;padding:6px 10px;border-radius:999px}
+  .nav a:hover{color:var(--text);background:rgba(255,255,255,.05);text-decoration:none}
+  .nav a.cta{color:#fff;background:var(--accent-strong);font-weight:600}
+  .nav a.cta:hover{background:#4a85f5}
+  @media(max-width:720px){.nav a:not(.cta){display:none}.brand{white-space:nowrap}.nav a.cta{white-space:nowrap}}
+
+  /* hero */
+  .hero{padding:56px 0 30px}
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:.75rem;font-weight:650;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--warn);
+    border:1px solid rgba(230,180,90,.35);background:rgba(230,180,90,.07);
+    padding:5px 12px;border-radius:999px;margin-bottom:20px;
+  }
+  h1{
+    font-size:clamp(2.1rem,4.6vw,3.4rem);
+    line-height:1.06;letter-spacing:-.035em;font-weight:750;
+    max-width:24ch;
+  }
+  h1 span{color:var(--muted)}
+  .lede{margin-top:18px;font-size:clamp(1rem,1.6vw,1.15rem);color:var(--muted);max-width:60ch}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:12px 22px;border-radius:999px;font-weight:620;font-size:.97rem;
+    border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s,transform .1s;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--accent-strong);color:#fff;box-shadow:0 10px 26px -14px rgba(63,123,240,.9)}
+  .btn-primary:hover{background:#4a85f5;text-decoration:none}
+  .btn-ghost{background:transparent;border-color:var(--line);color:var(--text)}
+  .btn-ghost:hover{background:rgba(255,255,255,.04);border-color:#324760;text-decoration:none}
+  .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+
+  /* glance row */
+  .glance{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:36px 0 0}
+  @media(max-width:760px){.glance{grid-template-columns:1fr}}
+  .glance-card{
+    background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--r);
+    padding:18px 18px 16px;
+  }
+  .glance-card .k{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:650}
+  .glance-card .v{font-size:1.02rem;font-weight:620;margin-top:6px}
+  .glance-card .d{font-size:.87rem;color:var(--muted);margin-top:6px}
+  .glance-card .n{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:26px;height:26px;border-radius:50%;
+    font-size:.78rem;font-weight:700;color:var(--accent);
+    background:rgba(91,147,255,.1);border:1px solid rgba(91,147,255,.25);
+    margin-bottom:12px;
+  }
+
+  /* demo */
+  .demo{padding:56px 0 16px}
+  .sec-head{max-width:62ch;margin-bottom:28px}
+  .sec-head h2{font-size:clamp(1.5rem,2.6vw,2.1rem);letter-spacing:-.025em;font-weight:700}
+  .sec-head p{color:var(--muted);margin-top:10px}
+  .demo-grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:22px;align-items:start}
+  @media(max-width:900px){.demo-grid{grid-template-columns:1fr}}
+
+  /* step rail */
+  .rail{display:flex;flex-direction:column;gap:10px}
+  .step{
+    text-align:left;width:100%;
+    background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;
+    padding:14px 16px;color:inherit;font:inherit;cursor:pointer;
+    display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:start;
+    transition:border-color .15s,background .15s;
+  }
+  .step .mid{display:flex;flex-direction:column;min-width:0}
+  .step .t,.step .s{display:block}
+  .step .badge{align-self:start;margin-top:2px}
+  .step .idx{
+    display:flex;align-items:center;justify-content:center;
+    width:30px;height:30px;border-radius:9px;
+    background:var(--panel-2);border:1px solid var(--line);
+    font-size:.82rem;font-weight:700;color:var(--dim);
+  }
+  .step .t{font-weight:640;font-size:.96rem;letter-spacing:-.01em}
+  .step .s{font-size:.82rem;color:var(--muted);margin-top:2px}
+  .step .badge{
+    font-size:.66rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+    padding:4px 8px;border-radius:999px;white-space:nowrap;
+    color:var(--dim);border:1px solid var(--line);background:transparent;
+  }
+  .step.is-active{border-color:rgba(91,147,255,.55);background:#111a2a}
+  .step.is-active .idx{color:var(--accent);border-color:rgba(91,147,255,.4);background:rgba(91,147,255,.1)}
+  .step.is-active .badge{color:var(--accent);border-color:rgba(91,147,255,.35);background:rgba(91,147,255,.08)}
+  .step.is-done .idx{color:var(--ok);border-color:rgba(79,206,154,.4);background:rgba(79,206,154,.1)}
+  .step.is-done .badge{color:var(--ok);border-color:rgba(79,206,154,.35);background:rgba(79,206,154,.08)}
+  .step.is-blocked{border-color:rgba(236,107,102,.5)}
+  .step.is-blocked .badge{color:var(--bad);border-color:rgba(236,107,102,.4);background:rgba(236,107,102,.08)}
+  .step.is-locked{opacity:.55}
+  .step:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  /* console */
+  .console{
+    background:linear-gradient(180deg,#0e1520,#0b111a);
+    border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);
+  }
+  .console-top{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    padding:14px 18px;border-bottom:1px solid var(--line-soft);
+  }
+  .console-top .title{font-size:.82rem;font-weight:650;letter-spacing:.04em;text-transform:uppercase;color:var(--dim)}
+  .meter{margin-left:auto;display:flex;align-items:center;gap:10px;min-width:180px}
+  .meter .bar{flex:1;height:6px;border-radius:99px;background:#1a2432;overflow:hidden}
+  .meter .fill{height:100%;width:0%;background:linear-gradient(90deg,#3f7bf0,#4fce9a);transition:width .35s ease}
+  .meter .pct{font-family:var(--mono);font-size:.76rem;color:var(--muted);min-width:38px;text-align:right}
+
+  .gates{display:flex;flex-wrap:wrap;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line-soft)}
+  .gate{
+    display:inline-flex;align-items:center;gap:8px;cursor:pointer;
+    font-size:.82rem;color:var(--muted);
+    background:var(--panel);border:1px solid var(--line-soft);
+    padding:7px 12px;border-radius:999px;user-select:none;
+  }
+  .gate input{position:absolute;opacity:0;pointer-events:none}
+  .gate .box{
+    width:15px;height:15px;border-radius:4px;border:1px solid #3a4d66;background:#0c121b;
+    display:inline-flex;align-items:center;justify-content:center;font-size:.62rem;color:#06120d;
+    transition:background .12s,border-color .12s;
+  }
+  .gate input:checked + .box{background:var(--ok);border-color:var(--ok)}
+  .gate input:checked + .box::after{content:"✓";font-weight:900}
+  .gate input:focus-visible + .box{outline:2px solid var(--accent);outline-offset:2px}
+  .gate.on{color:#cfe3d9;border-color:rgba(79,206,154,.25)}
+
+  .ledger{
+    font-family:var(--mono);font-size:.815rem;line-height:1.75;
+    padding:14px 18px;height:268px;overflow-y:auto;color:#b9cde2;
+    scrollbar-width:thin;scrollbar-color:#2a3b50 transparent;
+  }
+  .ledger::-webkit-scrollbar{width:8px}
+  .ledger::-webkit-scrollbar-thumb{background:#243447;border-radius:99px}
+  .ln{display:flex;gap:10px;padding:1px 0;animation:in .18s ease}
+  @keyframes in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+  .ln .ts{color:#4a6076;flex:0 0 auto}
+  .ln .ag{color:#79a8f0;flex:0 0 auto}
+  .ln .msg{color:#b9cde2;word-break:break-word}
+  .ln.ok .msg{color:#7fd8b0}
+  .ln.warn .msg{color:#ecc07a}
+  .ln.bad .msg{color:#f08b87}
+  .ln.note .msg{color:#8fb0d2}
+  .ln.divider{border-top:1px dashed #1d2a3b;margin:12px 0 6px;padding-top:10px;color:#4a6076}
+  .empty{color:#465a70;font-family:var(--mono);font-size:.82rem;padding:10px 2px}
+
+  .console-foot{display:flex;gap:10px;align-items:center;padding:14px 18px;border-top:1px solid var(--line-soft);flex-wrap:wrap}
+  .hint{font-size:.78rem;color:var(--dim);margin-left:auto}
+  @media(max-width:560px){.hint{margin-left:0;width:100%}}
+  @media(max-width:560px){
+    .meter{width:100%;margin-left:0;margin-top:10px}
+    .ledger{font-size:.75rem;line-height:1.7;padding:12px 14px;height:330px}
+    .ln{display:block;padding:2px 0}
+    .ln .ts{margin-right:6px}
+    .ln .ag{margin-right:8px}
+    .ln .msg{display:block}
+    .step{grid-template-columns:30px 1fr;grid-template-rows:auto auto}
+    .step .idx{grid-row:1 / span 2}
+    .step .mid{grid-column:2;grid-row:1}
+    .step .badge{grid-column:2;grid-row:2;justify-self:start;margin-top:7px;font-size:.6rem;padding:3px 7px}
+  }
+
+  .callout{
+    margin-top:14px;font-size:.84rem;color:var(--muted);
+    border-left:2px solid var(--warn);padding:2px 0 2px 12px;
+  }
+  .callout b{color:#e9d3a7;font-weight:600}
+
+  /* doctrine */
+  .doctrine{padding:56px 0 8px}
+  .doctrine-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media(max-width:760px){.doctrine-grid{grid-template-columns:1fr}}
+  details.d{
+    background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;
+    padding:0 16px;transition:border-color .15s;
+  }
+  details.d[open]{border-color:var(--line)}
+  details.d summary{
+    list-style:none;cursor:pointer;padding:15px 0;
+    display:flex;align-items:center;gap:10px;font-weight:620;font-size:.93rem;
+  }
+  details.d summary::-webkit-details-marker{display:none}
+  details.d summary .ico{color:var(--accent);font-size:.95rem}
+  details.d summary .plus{margin-left:auto;color:var(--dim);font-size:1.05rem;line-height:1;transition:transform .15s}
+  details.d[open] summary .plus{transform:rotate(45deg)}
+  details.d p{font-size:.86rem;color:var(--muted);padding:0 0 16px 26px}
+  details.d code{font-family:var(--mono);font-size:.78rem;background:#0b1420;border:1px solid var(--line-soft);padding:1px 6px;border-radius:5px}
+
+  /* CTA */
+  .final{
+    margin:56px 0 48px;
+    background:linear-gradient(135deg,#0e1a2c,#0b1119);
+    border:1px solid #22374f;border-radius:20px;
+    padding:32px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  }
+  .final h2{font-size:1.55rem;letter-spacing:-.02em}
+  .final p{color:var(--muted);font-size:.92rem;margin-top:6px;max-width:52ch}
+  .final .actions{margin-top:0}
+
+  footer{border-top:1px solid var(--line-soft);padding:26px 0 40px;color:var(--dim);font-size:.79rem}
+  footer .in{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  kbd{
+    font-family:var(--mono);font-size:.72rem;border:1px solid var(--line);border-bottom-width:2px;
+    padding:1px 5px;border-radius:4px;color:var(--muted);background:#0d1420;
+  }
+
+  /* back to start */
+  .backtop{
+    position:fixed;right:20px;bottom:20px;z-index:30;
+    display:inline-flex;align-items:center;gap:8px;
+    padding:10px 16px;border-radius:999px;
+    border:1px solid var(--line);background:rgba(16,23,36,.94);
+    color:var(--muted);font-size:.84rem;font-weight:600;
+    backdrop-filter:blur(10px);box-shadow:var(--shadow);
+    opacity:0;transform:translateY(10px);pointer-events:none;
+    transition:opacity .2s ease,transform .2s ease,color .15s,border-color .15s;
+  }
+  .backtop.on{opacity:1;transform:none;pointer-events:auto}
+  .backtop:hover{color:var(--text);border-color:#2d4058;text-decoration:none}
+  .backtop:focus-visible{outline:2px solid var(--accent);outline-offset:2px;color:var(--text)}
+  @media(max-width:520px){.backtop{right:14px;bottom:14px;padding:9px 14px;font-size:.8rem}}
+</style>
 </head>
-<body data-page="hub" data-totals="s1:8,s2:8,s3:6">
-<div class="wrap">
-<header class="masthead">
-  <span class="mark">Evidence-first</span>
-  <nav class="nav">
-    <a href="index.html" aria-current="page">Overview</a>
-    <a href="step-1-scope.html">1 · Scope</a>
-    <a href="step-2-test.html">2 · Test</a>
-    <a href="step-3-prove.html">3 · Prove</a>
-    <a href="training-framework.html">Academy</a>
-  </nav>
-</header>
+<body id="top">
 
-<p class="eyebrow">The method, on one page</p>
-<h1>Three steps. No calendar.</h1>
-<p class="lede">A scope, a test, a proof. In that order, because each one makes the next one possible — and because doing them out of order is how people end up selling opinions they cannot defend.</p>
-
-<div class="progress-card">
-  <svg class="ring" viewBox="0 0 48 48" aria-hidden="true">
-  <circle class="track" cx="24" cy="24" r="20"></circle>
-  <circle class="bar" cx="24" cy="24" r="20" transform="rotate(-90 24 24)"></circle>
-  <text x="24" y="28" text-anchor="middle">0%</text>
-</svg>
-  <p class="progress-copy" data-progress-copy>Nothing started yet.</p>
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span> Avontade Academy</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="method.html">The method</a>
+      <a href="#demo">Live demo</a>
+      <a href="#doctrine">Rules of evidence</a>
+      <a class="cta" href="training-framework.html">Case study ↗</a>
+    </nav>
+  </div>
 </div>
 
-<div class="cards">
-  <a class="card" href="step-1-scope.html">
-    <span class="k">Step one</span>
-    <h3>Find what you can't see</h3>
-    <p>Pick a client, put a number on their loss, and get the paperwork and the insurance in place before anyone touches a system.</p>
-    <div class="track-bar"><i data-bar="s1"></i></div>
-    <div class="count" data-count="s1">0 / 8</div>
-  </a>
-  <a class="card" href="step-2-test.html">
-    <span class="k">Step two</span>
-    <h3>Collect evidence, break nothing</h3>
-    <p>Passive first, in three passes. Controlled tests only where written permission exists. Then try to break your own findings.</p>
-    <div class="track-bar"><i data-bar="s2"></i></div>
-    <div class="count" data-count="s2">0 / 8</div>
-  </a>
-  <a class="card" href="step-3-prove.html">
-    <span class="k">Step three</span>
-    <h3>Make it sell without you</h3>
-    <p>Attest, present, publish a case study, and turn the fix into a subscription — because evidence has an expiry date.</p>
-    <div class="track-bar"><i data-bar="s3"></i></div>
-    <div class="count" data-count="s3">0 / 6</div>
-  </a>
-</div>
+<main id="main" class="wrap">
 
-<h2>Why this is a playbook and not a schedule</h2>
-<p>The chart was the wrong artefact for the person doing the work. A Gantt answers "when will it be done", which is the question an investor asks and a client never asks. The person holding the checklist needs a different question answered: <strong>what is the next thing, and how will I know it worked?</strong></p>
-<p>So each step below is a numbered list where every line has a reason and a finish condition. No week numbers, no bars, nothing to fall behind. You move when the gate opens, and the gate opens on evidence, not on effort.</p>
+  <section class="hero">
+    <div class="kicker"><span aria-hidden="true">◆</span> Rumor check · December 2026</div>
+    <h1>RSA isn’t broken.<br><span>Your blind spots are.</span></h1>
+    <p class="lede">
+      No credible break of RSA exists today. The real exposure is quieter: shared passwords, unowned keys,
+      long-lived secrets waiting to be harvested. This is the three-step walk-through of how we find them —
+      scope, test, prove — and it takes about ninety seconds.
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#demo">Run the walkthrough <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="training-framework.html">The case study <span aria-hidden="true">→</span></a>
+    </div>
 
-<div class="note">
-  <strong>The one rule that survives every version of this plan:</strong> a step you cannot evidence is a step you have not done. That applies to our own process as much as to the client's security.
-</div>
+    <div class="glance">
+      <div class="glance-card">
+        <div class="n">1</div>
+        <div class="k">Scope</div>
+        <div class="v">Paperwork before systems</div>
+        <div class="d">Pick a target, price the loss, get authorisation signed before anything is touched.</div>
+      </div>
+      <div class="glance-card">
+        <div class="n">2</div>
+        <div class="k">Test</div>
+        <div class="v">Look, then look harder</div>
+        <div class="d">Passive analysis first. Controlled tests only where written permission exists.</div>
+      </div>
+      <div class="glance-card">
+        <div class="n">3</div>
+        <div class="k">Prove</div>
+        <div class="v">A pack that survives scrutiny</div>
+        <div class="d">Every finding challenged, labelled with confidence, and sealed in a signed ledger.</div>
+      </div>
+    </div>
+  </section>
 
-<h2>Where the numbers come from</h2>
-<p>Effort tags on each line are honest ranges for one competent person, not targets. Two people halve most of them and add a review cycle. The work is gated, so the total is whatever the gates allow — somewhere between four and twelve weeks for a first pass, and never the same twice.</p>
+  <section id="demo" class="demo">
+    <div class="sec-head">
+      <h2>Watch the pipeline, one step at a time</h2>
+      <p>Each step unlocks the next. The gates below are real constraints in the method, not decoration — switch one off and watch what the pipeline refuses to do.</p>
+    </div>
 
-<footer class="foot">
-  <span>Three steps · 22 lines · one gate each</span>
-  <span class="spacer"></span>
-  <a href="docs/09_Engagement-Workflow_v1.0.pdf">Full method (PDF)</a>
-  <a href="docs/11_Training-Framework_v0.1.pdf">Training framework (PDF)</a>
+    <div class="demo-grid">
+      <div class="rail" role="group" aria-label="Pipeline steps" id="rail"></div>
+
+      <div class="console" aria-labelledby="consoleTitle">
+        <div class="console-top">
+          <div class="title" id="consoleTitle">Evidence ledger</div>
+          <div class="meter" title="How much of the pack is evidenced">
+            <div class="bar"><div class="fill" id="meterFill"></div></div>
+            <div class="pct" id="meterPct">0%</div>
+          </div>
+        </div>
+
+        <div class="gates" role="group" aria-label="Pipeline gates">
+          <label class="gate on" id="gateScopeLbl">
+            <input type="checkbox" id="gateScope" checked>
+            <span class="box" aria-hidden="true"></span>
+            Authorisation signed
+          </label>
+          <label class="gate on" id="gateIntelLbl">
+            <input type="checkbox" id="gateIntel" checked>
+            <span class="box" aria-hidden="true"></span>
+            Rumor debunking
+          </label>
+          <label class="gate on" id="gateAdvLbl">
+            <input type="checkbox" id="gateAdv" checked>
+            <span class="box" aria-hidden="true"></span>
+            Self-adversary review
+          </label>
+        </div>
+
+        <div class="ledger" id="ledger" role="log" aria-live="polite" aria-label="Simulated agent output">
+          <div class="empty" id="emptyState">Nothing run yet. Press “Run step 1”.</div>
+        </div>
+
+        <div class="console-foot">
+          <button class="btn btn-primary" id="runBtn">Run step 1</button>
+          <button class="btn btn-ghost" id="resetBtn">Reset</button>
+          <span class="hint">Tip: turn off <b>Authorisation</b> and run step 2.</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="callout"><b>This is a simulation.</b> The agents, hashes and counts are illustrative; the ordering is not. In the real engagement, the scope gate is a signed document, and evidence that is not in the ledger does not exist.</p>
+  </section>
+
+  <section id="doctrine" class="doctrine">
+    <div class="sec-head">
+      <h2>Four rules the pipeline will not break</h2>
+      <p>They are boring on purpose. Each one closes a way a report becomes a guess.</p>
+    </div>
+    <div class="doctrine-grid">
+      <details class="d" open>
+        <summary><span class="ico" aria-hidden="true">▣</span> Scope gate <span class="plus" aria-hidden="true">+</span></summary>
+        <p>No test runs until the authorization is signed, the target list is frozen, and the gate is logged. In the demo this is the checkbox labelled “Authorisation signed”.</p>
+      </details>
+      <details class="d">
+        <summary><span class="ico" aria-hidden="true">◈</span> Evidence ledger <span class="plus" aria-hidden="true">+</span></summary>
+        <p>Every agent action and result is written to a hash-chained log. If it is not in the ledger, it did not happen. The final pack is sealed and timestamped.</p>
+      </details>
+      <details class="d">
+        <summary><span class="ico" aria-hidden="true">◭</span> Self-adversary <span class="plus" aria-hidden="true">+</span></summary>
+        <p>Before a finding is accepted, a separate agent tries to disprove it. False positives are quarantined; every surviving claim carries a confidence score.</p>
+      </details>
+      <details class="d">
+        <summary><span class="ico" aria-hidden="true">◎</span> Rumor debunking <span class="plus" aria-hidden="true">+</span></summary>
+        <p>A claim without a CVE, a patch, or a reproducible paper is tagged <code>monitor, no action</code>. Real advisories are escalated. Panic is not a threat model.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="final">
+    <div>
+      <h2>Ready to point this at your own stack?</h2>
+      <p>The Academy trains the person who finds the key before someone else demonstrates it — and can prove what they saw.</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href="method.html">The method, step by step <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="#demo">Replay the demo</a>
+    </div>
+  </section>
+</main>
+
+<a class="backtop" id="backTop" href="#top"><span aria-hidden="true">↑</span> Back to start</a>
+
+<footer>
+  <div class="wrap in">
+    <span>Evidence-first doctrine: a step you cannot evidence is a step you have not done.</span>
+    <span>Avontade · <a href="method.html">the method</a> · <a href="training-framework.html">the case study</a> · no rumor was harmed</span>
+  </div>
 </footer>
-</div>
-<script src="assets/app.js"></script>
+
+<script>
+(() => {
+  "use strict";
+
+  const $ = (id) => document.getElementById(id);
+  const rail = $("rail"), ledger = $("ledger"), empty = $("emptyState");
+  const runBtn = $("runBtn"), resetBtn = $("resetBtn");
+  const scope = $("gateScope"), intel = $("gateIntel"), adv = $("gateAdv");
+  const meterFill = $("meterFill"), meterPct = $("meterPct");
+
+  const STEPS = [
+    {
+      title: "Scope & inventory",
+      sub: "Map keys, certs and data lifetime",
+      outputs: [
+        ["note", "orchestrator", "authorisation logged · target list frozen (14 hosts)"],
+        ["note", "inventory", "24 × RSA-2048 · 3 × RSA-4096 · 1 expired RSA-1024"],
+        ["warn", "risk", "2 long-lived channels flagged: harvest-now, decrypt-later"]
+      ],
+      needs: []
+    },
+    {
+      title: "Evidence collection",
+      sub: "Passive first, controlled only with a gate",
+      blocked: ["bad", "orchestrator", "SCOPE GATE CLOSED — no signed authorisation. Step 2 cannot run."],
+      outputs: [
+        ["note", "passive", "1 endpoint negotiates RSA key exchange without forward secrecy"],
+        ["ok", "controlled", "read-only suite passed · 0 padding oracles · confidence 0.92"],
+        ["warn", "intel", "“RSA broken” claim: no CVE, no patch, no repro → monitor, no action"]
+      ],
+      needs: ["scope"]
+    },
+    {
+      title: "Attest & remediate",
+      sub: "Challenge findings, seal the pack",
+      outputs: [
+        ["warn", "adversary", "1 of 3 findings quarantined: expired, unused certificate"],
+        ["ok", "attestation", "pack signed · sha256 9f1a…b7e2 · 2026-12-08"],
+        ["note", "report", "client case study + continuous CBOM subscription drafted"]
+      ],
+      needs: []
+    }
+  ];
+
+  let done = 0;          // steps completed
+  let blockedAt = -1;    // step index that failed a gate
+  let busy = false;
+
+  const gateOn = { scope: () => scope.checked, intel: () => intel.checked, adv: () => adv.checked };
+  const gateLabel = { scope: "Authorisation", intel: "Rumor debunking", adv: "Self-adversary" };
+
+  function hhmmss() {
+    const d = new Date(), p = (n) => String(n).padStart(2, "0");
+    return p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds());
+  }
+
+  function line(kind, agent, msg) {
+    if (empty && empty.parentNode) empty.remove();
+    const el = document.createElement("div");
+    el.className = "ln " + kind;
+    const ts = document.createElement("span"); ts.className = "ts"; ts.textContent = "[" + hhmmss() + "]";
+    const ag = document.createElement("span"); ag.className = "ag"; ag.textContent = agent;
+    const body = document.createElement("span"); body.className = "msg"; body.textContent = msg;
+    el.append(ts, ag, body);
+    ledger.appendChild(el);
+    ledger.scrollTop = ledger.scrollHeight;
+  }
+
+  function divider(label) {
+    const el = document.createElement("div");
+    el.className = "ln divider";
+    el.textContent = "── " + label + " ──";
+    ledger.appendChild(el);
+  }
+
+  function push(kind, agent, msg, delay) {
+    return new Promise((res) => setTimeout(() => { line(kind, agent, msg); res(); }, delay));
+  }
+
+  /* ---- rail rendering ---- */
+  function renderRail() {
+    rail.innerHTML = "";
+    STEPS.forEach((s, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "step";
+      let status = "locked", label = "Locked";
+      if (i < done) { status = "done"; label = "Done"; }
+      else if (i === done && i === blockedAt) { status = "blocked"; label = "Blocked"; }
+      else if (i === done) { status = "active"; label = "Next"; }
+      b.classList.add("is-" + status);
+      b.setAttribute("aria-current", status === "active" ? "step" : "false");
+
+      const idx = document.createElement("span"); idx.className = "idx";
+      idx.textContent = status === "done" ? "✓" : String(i + 1);
+
+      const mid = document.createElement("span"); mid.className = "mid";
+      const t = document.createElement("span"); t.className = "t"; t.textContent = s.title;
+      const sub = document.createElement("span"); sub.className = "s"; sub.textContent = s.sub;
+      mid.append(t, sub);
+
+      const badge = document.createElement("span"); badge.className = "badge"; badge.textContent = label;
+
+      b.append(idx, mid, badge);
+      b.addEventListener("click", () => onStepClick(i));
+      rail.appendChild(b);
+    });
+  }
+
+  function onStepClick(i) {
+    if (busy) return;
+    if (i < done) { line("note", "orchestrator", "step " + (i + 1) + " already evidenced in this run"); return; }
+    if (i > done) {
+      line("warn", "orchestrator", "step " + (i + 1) + " is locked — finish step " + (done + 1) + " first");
+      return;
+    }
+    runStep();
+  }
+
+  /* ---- meter ---- */
+  function confidence() {
+    let pct = done * 33;
+    if (!adv.checked) pct -= 10;
+    if (!intel.checked) pct -= 5;
+    if (!scope.checked) pct -= 8;
+    return Math.max(0, Math.min(100, pct));
+  }
+  async function paintMeter() {
+    const pct = done === 3 ? Math.max(0, Math.min(100, 100 + (adv.checked ? 0 : -10) + (intel.checked ? 0 : -5))) : confidence();
+    const p = Math.max(0, Math.min(100, pct));
+    meterFill.style.width = p + "%";
+    meterPct.textContent = p + "%";
+    meterFill.setAttribute("aria-valuenow", String(p));
+  }
+
+  /* ---- gates ---- */
+  function gateSummary() {
+    const off = [];
+    for (const k of ["scope", "intel", "adv"]) if (!gateOn[k]()) off.push(gateLabel[k]);
+    if (off.length) line("warn", "orchestrator", "gate off: " + off.join(", ") + " — results will be marked unverified");
+    else line("ok", "orchestrator", "all gates armed — findings can be sealed");
+  }
+
+  function syncGateChips() {
+    [["scope", scope, "gateScopeLbl"], ["intel", intel, "gateIntelLbl"], ["adv", adv, "gateAdvLbl"]]
+      .forEach(([k, cb, lbl]) => {
+        $(lbl).classList.toggle("on", cb.checked);
+      });
+  }
+  [scope, intel, adv].forEach((cb) => cb.addEventListener("change", () => { syncGateChips(); gateSummary(); paintMeter(); }));
+  syncGateChips();
+
+  /* ---- run ---- */
+  async function runStep() {
+    if (busy || done >= 3) return;
+    busy = true; runBtn.disabled = true; blockedAt = -1;
+
+    const s = STEPS[done];
+    divider("step " + (done + 1) + " · " + s.title.toLowerCase());
+
+    // gate checks
+    let blocked = false;
+    for (const need of s.needs) {
+      if (!gateOn[need]()) {
+        await push(...s.blocked, 180);
+        blockedAt = done; blocked = true; break;
+      }
+    }
+
+    if (!blocked) {
+      if (done === 1 && !intel.checked) {
+        await push("warn", "intel", "debunking disabled — rumor feed left unverified in this run", 180);
+      }
+      let delay = 220;
+      for (const [kind, agent, msg] of s.outputs) {
+        await push(kind, agent, msg, delay);
+        delay = 380;
+      }
+      if (done === 2 && !adv.checked) {
+        await push("warn", "adversary", "review skipped — pack sealed with unverified findings", 260);
+      }
+      done += 1;
+      if (done === 3) {
+        await push("ok", "orchestrator", "pipeline complete · evidence pack ready", 300);
+      }
+    }
+
+    renderRail();
+    paintMeter();
+    updateRunBtn();
+    busy = false; runBtn.disabled = false;
+  }
+
+  function updateRunBtn() {
+    if (done >= 3) { runBtn.textContent = "Restart walkthrough"; runBtn.disabled = false; return; }
+    runBtn.textContent = "Run step " + (done + 1);
+  }
+
+  runBtn.addEventListener("click", () => {
+    if (done >= 3) { reset(); return; }
+    runStep();
+  });
+
+  function reset() {
+    done = 0; blockedAt = -1; busy = false;
+    ledger.innerHTML = "";
+    ledger.appendChild(empty);
+    empty.style.display = "";
+    renderRail(); paintMeter();
+    runBtn.textContent = "Run step 1"; runBtn.disabled = false;
+  }
+  resetBtn.addEventListener("click", () => { reset(); line("note", "orchestrator", "ledger cleared · ready"); });
+
+  // back-to-start pill
+  const backTop = document.getElementById("backTop");
+  const onScroll = () => backTop.classList.toggle("on", window.scrollY > 640);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+  // keyboard: space on active step handled natively (buttons), Enter too.
+  renderRail();
+  paintMeter();
+  updateRunBtn();
+})();
+</script>
 </body>
 </html>
