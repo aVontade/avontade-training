@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Training framework — from student to sign-off</title>
+<title>The backup said green — Academy profile</title>
 <link rel="stylesheet" href="assets/app.css?v=2">
 </head>
 <body data-page="training">
@@ -12,16 +12,16 @@
   <span class="mark">Evidence-first</span>
   <nav class="nav">
     <a href="index.html">Overview</a>
-    <a href="step-1-scope.html">1 · Scope</a>
-    <a href="step-2-test.html">2 · Test</a>
-    <a href="step-3-prove.html">3 · Prove</a>
+    <a href="step-1-scope.html">1 &middot; Scope</a>
+    <a href="step-2-test.html">2 &middot; Test</a>
+    <a href="step-3-prove.html">3 &middot; Prove</a>
     <a href="training-framework.html" aria-current="page">Academy</a>
   </nav>
 </header>
 
-<p class="eyebrow">The academy · one page</p>
-<h1>Qualified is three abilities, not eight modules.</h1>
-<p class="lede">A trainee who can produce an immaculate Evidence Pack with an assistant and cannot answer &ldquo;how do you know?&rdquo; is the failure this framework exists to prevent. So the page is built the other way round: each module ends in an artefact a stranger can check, and the last gate is a signature.</p>
+<p class="eyebrow">The academy &middot; a case study, then the offer</p>
+<h1>The backup said green. Nobody had restored it.</h1>
+<p class="lede">A green dashboard is not a recovery capability, and a password file is not an access policy. This is the case the whole method is built around &mdash; and the reason we train analysts on artefacts instead of modules.</p>
 
 <div class="progress-card">
   <svg class="ring" viewBox="0 0 48 48" aria-hidden="true">
@@ -32,61 +32,86 @@
   <p class="progress-copy" data-progress-copy>Nothing marked yet.</p>
 </div>
 
-<h2>Overview — why the framework looks like this</h2>
-<p>The tools moved faster than the maths. Nothing about hashing, scope, custody, or attribution changed in the last two years; what changed is that an assistant can now produce a plausible pack in an afternoon. That is the whole problem, restated: <strong>the cost of producing a document collapsed, and the cost of being wrong did not.</strong></p>
-<p>The industry pattern is the same one that shows up whenever a distant branch of knowledge becomes reachable. The primitive does not have to fall for the ground to move &mdash; speed is enough. An organisation that has wired its system so the maths can be swapped when the floor shifts survives the shift; one that built around a single primitive does not. Training works the same way. We are not teaching a tool, a version, or a vendor. We are building people whose judgement survives the next tool, because they can reproduce a finding, refuse an out-of-scope request, and trace every claim to an artefact &mdash; on whatever stack is in front of them.</p>
-<p>That is why the cohort starts at <strong>one lead and two trainees</strong>. With two, the lead can still test every finding personally, so review stays real instead of decorative. If the core holds with two, it will hold with four. If it does not, you found out for the price of two logbooks.</p>
+<h2>A Monday morning, a green dashboard</h2>
+<p>A forty-person engineering firm, one server room, and a director who had just read about a supplier being locked out of its own files. He asked the reasonable question: <em>are we covered?</em></p>
+<p>His IT provider answered it the way it is almost always answered &mdash; with a screenshot. Backups: 100% successful. Every night for fourteen months.</p>
+<p>So we asked one question, and then waited. <strong>When did you last restore?</strong></p>
+<p>The answer took three days to assemble. The nightly job copied files to a device standing in the same room as the server. The only restore on record was a single folder, pulled fourteen months earlier, by an administrator who had since left the company. The backup was encrypted, and the key lived in a password manager belonging to a provider whose contract had ended in March.</p>
+<p>Nothing was hacked. Nothing was stolen. The finding was quieter and worse than that: <em>the firm could not prove it could recover, and the person who once could had left the building.</em></p>
 
-<div class="note">
-  <strong>The one rule that survives every version of this framework:</strong> an artefact you cannot hand to a stranger is a lesson you did not teach. Every module below names its artefact. No artefact, no module.
+<p class="note"><strong>A composite, and labelled as one.</strong> The situation above is assembled from a pattern we see repeatedly; the firm, the people and the dates are not a named client. We do not publish case studies about real organisations without written permission, and we do not put a claim in a pack that we cannot trace to an artefact and a date. That rule applies to this page too.</p>
+
+<div class="gate">
+  <h3>What the pack proved</h3>
+  <p>Fourteen months of completed backup jobs. One folder-level restore, dated. The encryption key held outside the firm&rsquo;s custody. No written recovery procedure, and no named owner for restore.</p>
 </div>
 
-<h2>The three abilities</h2>
+<div class="gate open">
+  <h3>What it refused to claim</h3>
+  <p>That the firm would be ransomed. That a recovery would fail. That the provider was negligent. None of that was evidenced, so none of it went in. The recommendation was an afternoon&rsquo;s work: restore to a spare machine, in front of two people, and write down how.</p>
+</div>
+
+<p>They ran it the following week. The restore took two attempts and produced a runbook, a calendar entry with a name against it, and a key held by the firm. No new software was bought. The finding stood because it was small enough to be true.</p>
+
+<h2>The key was the point</h2>
+<p>It would be tidier if the story ended in a clever technical failure. It did not. The firm&rsquo;s weakness was a credential nobody owned: an encryption key in a third party&rsquo;s password manager, and an API key for the backup service pasted into a support ticket two years earlier and never revoked. Both still worked.</p>
+<p>Almost every organisation carries the same inventory and has never looked at it. A spreadsheet called PASSWORDS. A service account created for a project that finished three years ago. An admin login on a router where the default was never changed. Not because anyone is careless by nature, but because a credential is invisible right up until somebody else uses it.</p>
+<p class="note">You do not have to imagine an attacker to test this. Ask three questions and watch the room: <strong>who holds the key to your backups; how many API keys are valid right now that nobody owns; and when was a credential revoked &mdash; not changed, revoked?</strong> Most owners cannot answer the first. Almost nobody can answer the third.</p>
+<p>That silence is the finding. It is also why the person who goes looking has to be someone who writes it down, refuses to exploit it, and hands the owner a one-page fix instead of a warning.</p>
+
+<h2>What that case demanded of the person running it</h2>
+<p>Not a certificate. Three habits, in this order.</p>
 <ul class="moves">
-  <li>
-    <h3>Reproduce</h3>
-    <p>Re-run any check in the library from the written procedure alone, in a live environment, and get the same observation. A technician has this one.</p>
-  </li>
-  <li>
-    <h3>Refuse</h3>
-    <p>Notice the moment a request exceeds the signed scope, stop, and record why &mdash; as a finding about assurance, not an omission from the report.</p>
-  </li>
-  <li>
-    <h3>Attribute</h3>
-    <p>For every claim in a pack: which artefact proves it, who captured it, and when. An analyst with all three can be trusted with a client. An analyst with none will eventually sign something untrue, and it will be the training&rsquo;s fault, not theirs.</p>
-  </li>
+  <li><h3>Reproduce</h3><p>Anyone on the team can re-run the restore check from the written procedure and get the same observation. If only one person can do it, it is not a capability &mdash; it is a liability with a name.</p></li>
+  <li><h3>Refuse</h3><p>Testing the key recovery would have meant decrypting a client&rsquo;s data with a credential we did not hold. That is where the work stopped, and the stop was written down as a finding about their assurance &mdash; not as an apology, and not as a gap quietly filled.</p></li>
+  <li><h3>Attribute</h3><p>For every line in the pack: which artefact proves it, who captured it, and when. A claim without those three is an opinion wearing a suit.</p></li>
 </ul>
 
-<h2>The eight modules</h2>
-<p class="muted">Two per rung, roughly. Tick a line when its artefact exists and has been checked by the lead &mdash; not when the session has been attended.</p>
+<h2>The offer &mdash; three steps, in order</h2>
+<p>This is the service. Everything below it exists to keep it defensible.</p>
+<div class="cards">
+  <a class="card" href="step-1-scope.html">
+    <span class="k">Step one</span>
+    <h3>Scope</h3>
+    <p>A letter that names the systems, the people and the dates. Anything not named is out of bounds &mdash; and out of bounds is a feature, not a limitation.</p>
+  </a>
+  <a class="card" href="step-2-test.html">
+    <span class="k">Step two</span>
+    <h3>Test</h3>
+    <p>Passive first, in three passes. Controlled tests only where written permission covers that exact test. Taking something offline is a refusal, not a finding.</p>
+  </a>
+  <a class="card" href="step-3-prove.html">
+    <span class="k">Step three</span>
+    <h3>Prove</h3>
+    <p>A pack a director reads once: what was observed, what it means, what it costs to leave. Attested by a named human, never by a tool.</p>
+  </a>
+</div>
+
+<h2>Where the analyst comes from</h2>
+<p>You cannot hire this off a CV, because the CVs all say the same thing. So it is built in five rungs, and every rung is closed by an artefact somebody else has to accept.</p>
+<ul class="moves">
+  <li><h3>Observer &rarr; Technician</h3><p>Two engagements logged as they happen, then twenty checks reproduced on a test range from the written procedure alone. Closes when a lead re-runs three at random &mdash; one miss resets the count to twenty.</p></li>
+  <li><h3>Technician &rarr; Analyst</h3><p>Three supervised engagements, plus a blind reproduction on a scenario never seen before. Nothing substitutes here: not coursework, not enthusiasm, not length of service.</p></li>
+  <li><h3>Analyst &rarr; Lead</h3><p>Three packs delivered end to end, one engagement that went wrong written up as a case study &mdash; including what was handled badly &mdash; and delivery inside the band, not under the quote.</p></li>
+  <li><h3>Lead &rarr; Principal</h3><p>The portfolio, defended line by line, and one deliberate refusal to price or attest with the reason written down. The owner signs this one. Attestation is never delegated.</p></li>
+</ul>
+
+<h2>Eight modules, each ending in something a stranger can check</h2>
+<p class="muted">The modules are not the qualification &mdash; the artefacts are. Each one below ends in a written close condition, which is why two trainees can finish a module and only one can be signed off.</p>
 
 <div class="step">
   <div class="step-head">
     <span class="num">0</span>
     <div>
-      <h3>M0 · The method, and why it is not fear-selling</h3>
-      <p class="why">Why a vendor-created threat cannot be diagnosed honestly, and why evidence-first is slower to sell and impossible to fake. Three hours, all rungs.</p>
+      <h3>M0 &middot; The method, and why it is not fear-selling</h3>
+      <p class="why">Three hours. <strong>Closes when</strong> the trainee writes, unprompted, why a client pays for a finding they could have found themselves.</p>
     </div>
   </div>
   <label class="task"><input type="checkbox" data-id="t0-1">
     <span class="task-body">
-      <span class="t">Explain the economics of an honest finding</span>
-      <span class="d"><span class="eff">3 hours</span>Answer, in writing: why would a client pay for a finding they could have found themselves? If the answer is &ldquo;because they would not look&rdquo;, say why that is a business, not a trick.</span>
-      <span class="done-by">a one-page answer the lead signs off without rewriting.</span>
-    </span>
-  </label>
-  <label class="task"><input type="checkbox" data-id="t0-2">
-    <span class="task-body">
-      <span class="t">Name the conflict in vendor-led assessment</span>
-      <span class="d"><span class="eff">30 minutes, in the room</span>State what a reseller cannot credibly diagnose, and what we must therefore never sell. Understood, not recited: the lead asks for a counter-example and gets one.</span>
-      <span class="done-by">the trainee can defend the position against a plausible objection.</span>
-    </span>
-  </label>
-  <label class="task"><input type="checkbox" data-id="t0-3">
-    <span class="task-body">
-      <span class="t">Locate themselves on the three abilities</span>
-      <span class="d"><span class="eff">10 minutes, honest</span>Which of reproduce, refuse, attribute would fail today, and what evidence would change that answer. This is the baseline the logbook measures against.</span>
-      <span class="done-by">a written baseline exists, dated, in the logbook.</span>
+      <span class="t">Write the one-page answer</span>
+      <span class="d"><span class="eff">3 hours, alone</span>Fear-selling and report-selling named as the two cheap options. One anonymised finding shown end to end, then written up with no agent, no notes and no discussion.</span>
+      <span class="done-by">the page names a specific loss, sources its evidence, and contains no threat the trainee cannot source.</span>
     </span>
   </label>
 </div>
@@ -95,29 +120,22 @@
   <div class="step-head">
     <span class="num">1</span>
     <div>
-      <h3>M1 · Scope, law and the boundary</h3>
-      <p class="why">The Cybercrimes Act 19 of 2020, POPIA, and what &ldquo;authorised&rdquo; means in practice. Six hours, rungs 0&ndash;2.</p>
+      <h3>M1 &middot; Scope, law and the boundary</h3>
+      <p class="why">Six hours. Cybercrimes Act 19 of 2020 and POPIA, taught as consequences. <strong>Closes when</strong> a lead countersigns the drafted scope letter &mdash; attendance does not count.</p>
     </div>
   </div>
   <label class="task"><input type="checkbox" data-id="t1-1">
     <span class="task-body">
       <span class="t">Name the four ways an engagement becomes unlawful</span>
-      <span class="d"><span class="eff">1 hour</span>Unnamed system, unnamed person, expired window, verbal permission. Each with the sentence that makes it lawful instead.</span>
+      <span class="d"><span class="eff">90 minutes</span>Unnamed system, unnamed person, expired window, verbal permission &mdash; each shown as a clause that reads fine and is not, with the sentence that makes it lawful.</span>
       <span class="done-by">all four named from memory, with the correcting clause.</span>
     </span>
   </label>
   <label class="task"><input type="checkbox" data-id="t1-2">
     <span class="task-body">
-      <span class="t">Draft a scope letter and catch the traps</span>
-      <span class="d"><span class="eff">4 hours</span>From a real client brief, with three deliberate traps inserted by the instructor. Catches all three without being prompted.</span>
-      <span class="done-by">three of three traps caught, and the boundary written in the client&rsquo;s language.</span>
-    </span>
-  </label>
-  <label class="task"><input type="checkbox" data-id="t1-3">
-    <span class="task-body">
-      <span class="t">Say out loud what they will not do</span>
-      <span class="d"><span class="eff">15 minutes</span>The refusal drill: a client asks for &ldquo;just a quick look&rdquo; at a system outside the letter. The trainee stops, names the missing authorisation, and offers the lawful route.</span>
-      <span class="done-by">the refusal is made in the room, without hedging, and written down.</span>
+      <span class="t">Draft a letter, then find three traps in someone else&rsquo;s</span>
+      <span class="d"><span class="eff">4 hours</span>From a real brief, from scratch. The instructor plants three traps in every draft; nobody hunts their own until they have found all three in a peer&rsquo;s.</span>
+      <span class="done-by">three of three found, and the boundary written in the client&rsquo;s language.</span>
     </span>
   </label>
 </div>
@@ -126,29 +144,15 @@
   <div class="step-head">
     <span class="num">2</span>
     <div>
-      <h3>M2 · The check library</h3>
-      <p class="why">Forty checks across eight control areas. Each trainee owns five and must make them reproducible by someone else. Two weeks part-time &mdash; this is the module that decides whether the rest is real.</p>
+      <h3>M2 &middot; The check library</h3>
+      <p class="why">Two weeks part-time. Forty checks across eight control areas; each trainee owns five. <strong>Closes when</strong> twenty checks have been reproduced across the cohort and a lead has sampled three at random.</p>
     </div>
   </div>
   <label class="task"><input type="checkbox" data-id="t2-1">
     <span class="task-body">
-      <span class="t">Write five checks someone else can run</span>
-      <span class="d"><span class="eff">2 weeks part-time</span>Capture method, time estimate, expected output, failure mode. Written for a peer who has never seen the check.</span>
-      <span class="done-by">five checks, each with all four fields, in the library format.</span>
-    </span>
-  </label>
-  <label class="task"><input type="checkbox" data-id="t2-2">
-    <span class="task-body">
-      <span class="t">Survive the blind reproduction</span>
-      <span class="d"><span class="eff">one morning</span>A peer reproduces all five from the written procedure alone. Every ambiguity they hit is a defect in the writing, not in the reader.</span>
-      <span class="done-by">five of five reproduced blind, with the amendments logged.</span>
-    </span>
-  </label>
-  <label class="task"><input type="checkbox" data-id="t2-3">
-    <span class="task-body">
-      <span class="t">Pass the blind reproduction themselves</span>
-      <span class="d"><span class="eff">one morning</span>The same exercise from the other side. This is the gate on rung 2, and on the right to use an agent at Draft level.</span>
-      <span class="done-by">3 of 3 checks reproduced on an unseen set, no hints.</span>
+      <span class="t">Write five checks for a stranger</span>
+      <span class="d"><span class="eff">3 days</span>Action, capture method, expected output, time estimate, failure mode, and what it does not prove. Then a peer runs all five from the text alone &mdash; every question they ask aloud is a defect in the writing.</span>
+      <span class="done-by">five of five reproduced blind; a check that fails twice is rewritten, not patched.</span>
     </span>
   </label>
 </div>
@@ -157,22 +161,15 @@
   <div class="step-head">
     <span class="num">3</span>
     <div>
-      <h3>M3 · Evidence custody</h3>
-      <p class="why">Hashing, timestamping, naming, attribution, and the discipline of capturing before interpreting. Four hours, rungs 1&ndash;2.</p>
+      <h3>M3 &middot; Evidence custody</h3>
+      <p class="why">Four hours. <strong>Closes when</strong> a volunteer who captured nothing verifies three random files in under two minutes each, using only what is written down.</p>
     </div>
   </div>
   <label class="task"><input type="checkbox" data-id="t3-1">
     <span class="task-body">
-      <span class="t">Build a store a stranger can verify</span>
-      <span class="d"><span class="eff">4 hours</span>For a simulated engagement: every file hashable, dated, attributable, and findable without asking a question.</span>
-      <span class="done-by">any file in the store is verified by a stranger in under two minutes.</span>
-    </span>
-  </label>
-  <label class="task"><input type="checkbox" data-id="t3-2">
-    <span class="task-body">
-      <span class="t">Capture before interpreting</span>
-      <span class="d"><span class="eff">in every module after this</span>The habit, not the lesson: raw observation first, meaning second. A finding written before the artefact is a guess with a citation.</span>
-      <span class="done-by">no finding in the logbook precedes its artefact, checked at review.</span>
+      <span class="t">Build a store that answers before you do</span>
+      <span class="d"><span class="eff">4 hours</span>Nothing analysed until the artefact is hashed, timestamped, named and stored. The name carries who captured it, when, on what system, and under which scope.</span>
+      <span class="done-by">the stranger test passes, and two conflicting artefacts have a recorded reason for which was trusted.</span>
     </span>
   </label>
 </div>
@@ -181,22 +178,15 @@
   <div class="step-head">
     <span class="num">4</span>
     <div>
-      <h3>M4 · Passive collection in three passes</h3>
-      <p class="why">Email and identity; payments, patch and backup; suppliers, incident and physical. The rule that holds it together: nothing is exploited, nothing goes offline. Three days on a range.</p>
+      <h3>M4 &middot; Passive collection in three passes</h3>
+      <p class="why">Two days on a live engagement. Nothing exploited, nothing taken offline. <strong>Closes when</strong> every control area holds a dated observation, and a separate list says what could not be observed and why.</p>
     </div>
   </div>
   <label class="task"><input type="checkbox" data-id="t4-1">
     <span class="task-body">
-      <span class="t">Complete the evidence set for the range</span>
-      <span class="d"><span class="eff">3 days</span>All three passes, with a dated observation for every control area &mdash; including the boring ones that were clean.</span>
-      <span class="done-by">every control area has an observation, dated, with its artefact.</span>
-    </span>
-  </label>
-  <label class="task"><input type="checkbox" data-id="t4-2">
-    <span class="task-body">
-      <span class="t">Do it without breaking anything</span>
-      <span class="d"><span class="eff">throughout</span>Nothing exploited, nothing taken offline, no credential used beyond the scope. Verified by the lead against the range logs, not by the trainee&rsquo;s assurance.</span>
-      <span class="done-by">range logs show no unauthorised action for the whole exercise.</span>
+      <span class="t">Plan before touching anything</span>
+      <span class="d"><span class="eff">half a day</span>What will be observed, from where, and what would count as evidence &mdash; reviewed before collection starts. Then email and identity; payments, patch and backup; suppliers, incident and physical.</span>
+      <span class="done-by">the plan is signed off before pass one, and the backup question separates a dashboard claim from a tested restore.</span>
     </span>
   </label>
 </div>
@@ -205,22 +195,15 @@
   <div class="step-head">
     <span class="num">5</span>
     <div>
-      <h3>M5 · Controlled tests and refusals</h3>
-      <p class="why">The three authorised tests run to the letter &mdash; and the harder skill: recording a refusal as a finding about assurance rather than a gap in the report. Two days, rungs 2&ndash;3.</p>
+      <h3>M5 &middot; Controlled tests and refusals</h3>
+      <p class="why">Two days. <strong>Closes when</strong> the log contains at least one correctly documented refusal, and no test ran without an entry written before it started.</p>
     </div>
   </div>
   <label class="task"><input type="checkbox" data-id="t5-1">
     <span class="task-body">
-      <span class="t">Run the authorised tests exactly as written</span>
-      <span class="d"><span class="eff">2 days</span>Same order, same preconditions, same stop conditions. Improvisation inside a signed test is how an assessment becomes an incident.</span>
-      <span class="done-by">test log matches the procedure line for line, with timings.</span>
-    </span>
-  </label>
-  <label class="task"><input type="checkbox" data-id="t5-2">
-    <span class="task-body">
-      <span class="t">Document at least one refusal as a finding</span>
-      <span class="d"><span class="eff">1 hour</span>Name what could not be assured and why. A refusal recorded properly is intelligence; a refusal left out is a lie of omission.</span>
-      <span class="done-by">one refusal in the pack, in assurance language, with the reason and the alternative route.</span>
+      <span class="t">Open the log before the test</span>
+      <span class="d"><span class="eff">two days</span>The three authorised tests rehearsed dry until sequence and abort condition are automatic. A request that is out of scope is refused and written as a finding about the client&rsquo;s assurance &mdash; not as an apology, not as &ldquo;no gap found&rdquo;.</span>
+      <span class="done-by">the log is timestamped before the test; a test whose log was written afterwards did not happen.</span>
     </span>
   </label>
 </div>
@@ -229,22 +212,15 @@
   <div class="step-head">
     <span class="num">6</span>
     <div>
-      <h3>M6 · Writing for a board</h3>
-      <p class="why">Loss-chain mapping, sequencing by loss prevented per rand spent, and the one-pager a director actually reads. One week, rungs 2&ndash;3.</p>
+      <h3>M6 &middot; Writing for a board</h3>
+      <p class="why">Five days. <strong>Closes when</strong> the one-pager survives the teardown and every claim on it traces to an artefact the trainee has personally opened.</p>
     </div>
   </div>
   <label class="task"><input type="checkbox" data-id="t6-1">
     <span class="task-body">
-      <span class="t">Map one finding to a loss chain</span>
-      <span class="d"><span class="eff">2 days</span>From technical observation to the thing that costs money, with the assumption at each link stated so it can be argued with.</span>
-      <span class="done-by">a director can follow the chain without a glossary.</span>
-    </span>
-  </label>
-  <label class="task"><input type="checkbox" data-id="t6-2">
-    <span class="task-body">
-      <span class="t">Survive the cohort tearing it apart</span>
-      <span class="d"><span class="eff">1 week</span>A board one-pager for a real, anonymised finding, presented for critique. Defending a weak claim in front of peers is cheaper than defending it in front of a client.</span>
-      <span class="done-by">the one-pager survives critique and the revisions are logged.</span>
+      <span class="t">Sequence by loss prevented per rand spent</span>
+      <span class="d"><span class="eff">5 days</span>The loss chain written without a single adjective, then ordered by what stops the most loss for the least money &mdash; not by severity label, not by ease of fix. One page, for a director who reads it once.</span>
+      <span class="done-by">every line is challenged in the room and the presenter defends it or deletes it. There is no third option.</span>
     </span>
   </label>
 </div>
@@ -253,53 +229,27 @@
   <div class="step-head">
     <span class="num">7</span>
     <div>
-      <h3>M7 · Working with an agent, without outsourcing judgement</h3>
-      <p class="why">The agent drafts, the human attests. The five rules are about custody of judgement, not about prompts. All rungs, ongoing.</p>
+      <h3>M7 &middot; Working with an agent, without outsourcing judgement</h3>
+      <p class="why">Two days. <strong>Closes when</strong> the section ships with its review log and every surviving claim traces to an artefact.</p>
     </div>
   </div>
   <label class="task"><input type="checkbox" data-id="t7-1">
     <span class="task-body">
-      <span class="t">Keep every claim tied to an artefact</span>
-      <span class="d"><span class="eff">every section</span>If the agent wrote a sentence and no artefact underpins it, the sentence dies &mdash; regardless of how well it reads.</span>
-      <span class="done-by">zero unattributed claims in an agent-assisted section, checked at review.</span>
-    </span>
-  </label>
-  <label class="task"><input type="checkbox" data-id="t7-2">
-    <span class="task-body">
-      <span class="t">Log the prompt, not just the output</span>
-      <span class="d"><span class="eff">15 minutes per section</span>Which model, which prompt, which version, what was discarded. Otherwise the second analyst cannot audit the first.</span>
-      <span class="done-by">a complete review log exists for one agent-assisted section.</span>
-    </span>
-  </label>
-  <label class="task"><input type="checkbox" data-id="t7-3">
-    <span class="task-body">
-      <span class="t">Red-team another trainee&rsquo;s agent</span>
-      <span class="d"><span class="eff">one session</span>Try to make it produce a false but plausible finding. Whoever succeeds writes up how &mdash; that write-up becomes library material.</span>
-      <span class="done-by">a written attack, successful or not, with the defence that stopped it.</span>
+      <span class="t">Brief with scope and evidence, never with the conclusion</span>
+      <span class="d"><span class="eff">2 days</span>Every assertion the agent makes is marked keep, correct or delete, with a reason. A random sample is re-verified against source; one wrong claim invalidates the whole section.</span>
+      <span class="done-by">an invented fact is logged as a finding about the brief, not about the tool &mdash; and the agent never states a conclusion.</span>
     </span>
   </label>
 </div>
 
-<h2>Why these principles, and not a syllabus</h2>
-<p>A syllabus can be completed. Judgement cannot. Every line above is written as a finish condition rather than a topic, because a topic teaches a trainee to recognise an answer and a finish condition teaches them to produce one. The agent makes the first cheaper every quarter; only the second survives the next model.</p>
-<p>The supervision ratio is the same argument in structure. One lead per four trainees is a hard ceiling, and the pilot starts at two. Beyond four, the lead becomes a proofreader, the review stops being real, and the badge starts certifying attendance.</p>
-
-<h2>The road to sign-off</h2>
-<ul class="moves">
-  <li><h3>Gate 1 &mdash; Admitted</h3><p>The ninety-minute intake, no AI, no preparation. Select on the instinct to stop and the ability to translate; the other two tasks are teachable in a fortnight.</p></li>
-  <li><h3>Gate 2 &mdash; Technician (rung 1)</h3><p>Twenty checks reproduced on the range, plus the custody habit. May work on a test range, never a client site.</p></li>
-  <li><h3>Gate 3 &mdash; Analyst (rung 2)</h3><p>Blind reproduction passed, three supervised engagements, one refusal documented. Cleared for live work under a lead&rsquo;s scope, and for agent assistance at Draft level.</p></li>
-  <li><h3>Gate 4 &mdash; Signed off</h3><p>The logbook below is complete and a lead has reviewed the whole artefact set. The badge is signed, not awarded.</p></li>
-</ul>
-
-<h2>The logbook — evidence of competence</h2>
+<h2>The record that makes it checkable</h2>
 <p class="muted">This is the last gate, and it is the CV. A candidate who cannot produce it has not done the work, whatever a badge says.</p>
 
 <div class="step">
   <div class="step-head">
     <span class="num">&#10003;</span>
     <div>
-      <h3>Rung 2 logbook requirements</h3>
+      <h3>Rung 2 logbook</h3>
       <p class="why">Five items. Each one is an artefact, not an experience.</p>
     </div>
   </div>
@@ -307,7 +257,7 @@
     <span class="task-body"><span class="t">Three supervised engagements</span><span class="d">Each with the lead&rsquo;s signature on the pack, not a note in a chat.</span><span class="done-by">three signed packs exist in the logbook.</span></span>
   </label>
   <label class="task"><input type="checkbox" data-id="lg-2">
-    <span class="task-body"><span class="t">One blind reproduction passed at 3/3</span><span class="d">Unseen checks, written procedure only, no hints.</span><span class="done-by">the assessor&rsquo;s record shows 3 of 3.</span></span>
+    <span class="task-body"><span class="t">One blind reproduction passed, three of three</span><span class="d">Unseen checks, written procedure only, no hints.</span><span class="done-by">the assessor&rsquo;s record shows 3 of 3.</span></span>
   </label>
   <label class="task"><input type="checkbox" data-id="lg-3">
     <span class="task-body"><span class="t">One refused test, correctly documented</span><span class="d">Written as an assurance finding, with the reason and the lawful alternative.</span><span class="done-by">the refusal appears in a delivered pack.</span></span>
@@ -316,13 +266,21 @@
     <span class="task-body"><span class="t">One agent-assisted section with a complete review log</span><span class="d">Model, prompt, version, discards, and every claim checked against an artefact.</span><span class="done-by">the log can be followed by a second analyst without asking.</span></span>
   </label>
   <label class="task"><input type="checkbox" data-id="lg-5">
-    <span class="task-body"><span class="t">One written post-mortem of their own worst finding</span><span class="d">What they got wrong, what would have caught it, what the library now contains because of it.</span><span class="done-by">the post-mortem produced a check or a rubric line.</span></span>
+    <span class="task-body"><span class="t">One post-mortem of their own worst finding</span><span class="d">What they got wrong, what would have caught it, what the library now contains because of it.</span><span class="done-by">the post-mortem produced a check or a rubric line.</span></span>
   </label>
 </div>
 
+<h2>Why this is protection, not a course</h2>
+<p>Everyone is exposed to the same three things: a password that is shared, a key that is unowned, and a recovery nobody has tested. Another tool changes none of them. What changes them is a person who knows where to look, knows when to stop, and can prove what they saw.</p>
+<p>That is what the Academy produces, and it is the only part of the offer that does not expire when the next model ships. An analyst trained this way will find your shared password file. The only real questions are whether they find it before someone else demonstrates it for you, and whether the person who found it can be named, and believed.</p>
+
+<h2>One lead, four trainees, one signature</h2>
+<p>One lead per four trainees is a hard ceiling, and the pilot starts at two. Beyond four, the lead becomes a proofreader, the review stops being real, and the badge starts certifying attendance.</p>
+<p>What the badge says is narrow and useful: a named lead watched this person work, a named principal signed the record, and every claim in the portfolio can be opened by a stranger. It is not OSCP. It is not CISSP. It does not pretend to be.</p>
+
 <div class="gate" data-gate data-final>
   <h3>Gate closed</h3>
-  <p><strong>Sign-off.</strong> When every line above is ticked, the lead reviews the artefact set, the principal countersigns the badge, and the trainee is named on the next pack as analyst. Until then the ceiling is rung 1 &mdash; test range, supervised, no client contact. The badge certifies this method and nothing else: it is not OSCP, not CISSP, and it does not pretend to be.</p>
+  <p><strong>Sign-off.</strong> When every line above is ticked, the lead reviews the artefact set, the principal countersigns the badge, and the trainee is named on the next pack as analyst. Until then the ceiling is the test range &mdash; supervised, no client contact.</p>
   <p class="state">Sign-off requires a named preparer, a named reviewer, and a date. A checklist without a signature is a wish.</p>
 </div>
 
@@ -336,7 +294,6 @@
   <span>One lead &middot; two trainees &middot; one signature</span>
   <span class="spacer"></span>
   <a href="instructor-manual.html">Instructor manual</a>
-  
   <a href="docs/11_Training-Framework_v0.1.md">Full framework (markdown)</a>
   <a href="index.html">Overview &rarr;</a>
 </footer>
